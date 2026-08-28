@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>OWNER ROHAN VAI AI VIP NUMBER BOT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; touch-action: pan-x pan-y; }
+    body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: 'Orbitron', sans-serif; }
+    iframe#bg-site { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; z-index: 1; }
+    
+    /* 🔴 Floating Logo */
+    #fab-container { position: fixed; top: 15%; left: 80%; width: 65px; height: 65px; z-index: 9999; display: none; align-items: center; justify-content: center; cursor: pointer; touch-action: none; }
+    #fab-icon { 
+      width: 48px; height: 48px; border-radius: 50%; 
+      border: 3px solid transparent;
+      background: linear-gradient(#000, #000) padding-box, linear-gradient(to right, #ff0000, #00ff00, #00ffff, #ff00ff) border-box;
+      box-shadow: 0 0 15px #00e5ff; 
+      background-image: url('https://i.ibb.co.com/dsr5z9jq/IMG-20260826-180542.png'); 
+      background-repeat: no-repeat; background-position: center; background-size: cover; 
+      position: relative; z-index: 2; 
+    }
+    
+    .logo-ball-container { position: absolute; width: 100%; height: 100%; animation: rotateFull 4s linear infinite; z-index: 3; pointer-events: none; }
+    .logo-ball-img { position: absolute; width: 16px; height: 16px; object-fit: contain; border-radius: 50%; top: 50%; left: 50%; margin: -8px; }
+    .lb1 { transform: rotate(0deg) translate(30px); }
+    .lb2 { transform: rotate(90deg) translate(30px); }
+    .lb3 { transform: rotate(180deg) translate(30px); }
+    .lb4 { transform: rotate(270deg) translate(30px); }
+    
+    #rgb-parent { position: fixed; width: 220px; height: 260px; z-index: 10000; display: flex; align-items: center; justify-content: center; touch-action: none; top: 150px; left: 50px; }
+    .ball-container { position: absolute; width: 100%; height: 100%; animation: rotateFull 3s linear infinite; pointer-events: none; }
+    .ball { position: absolute; width: 18px; height: 18px; background: #fff; border-radius: 50%; border: 1.5px solid #fff; left: 50%; top: 50%; margin: -9px; }
+    .c1 { transform: rotate(0deg) translate(95px); box-shadow: 0 0 25px 12px #ff0066; }
+    .c2 { transform: rotate(90deg) translate(95px); box-shadow: 0 0 25px 12px #7700ff; }
+    .c3 { transform: rotate(180deg) translate(95px); box-shadow: 0 0 25px 12px #00ffaa; }
+    .c4 { transform: rotate(270deg) translate(95px); box-shadow: 0 0 25px 12px #ffaa00; }
+    @keyframes rotateFull { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    
+    #app-widget { 
+      width: 190px; 
+      background: rgba(0, 0, 0, 0.6); 
+      backdrop-filter: blur(2px); 
+      border-radius: 25px; 
+      border: 3px solid #ff44aa; 
+      padding: 12px 10px; 
+      box-shadow: 0 0 30px #ff44aa; 
+      position: relative; 
+      z-index: 10001; 
+      overflow: hidden; 
+      cursor: move; 
+      animation: pulseBox 4s ease-in-out infinite; 
+    }
+    @keyframes pulseBox { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+    
+    /* 📹 ব্যাকগ্রাউন্ড ভিডিও: জুম ও লো ব্রাইটনেস */
+    #box-bg-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      object-fit: cover;
+      filter: brightness(0.8);
+    }
+
+    /* 🔊 সাউন্ড বাটন */
+    #sound-btn {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      background: rgba(0,0,0,0.6);
+      border: 1px solid #00ffaa;
+      color: #00ffaa;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      z-index: 10002;
+    }
+
+    .period-badge { background: linear-gradient(145deg, #ff44aa, #aa44ff); color: #000; padding: 4px 12px; border-radius: 30px; font-size: 9px; font-weight: 900; margin: 2px auto 10px auto; text-align: center; border: 1px solid #fff; width: fit-content; }
+    
+    .rgb-text { font-size: 14px; font-weight: 900; text-align: center; margin-bottom: 2px; background: linear-gradient(to right, #ff0000, #ff7700, #ffea00, #00ff00, #00ffff, #0000ff, #8b00ff); background-size: 400% 400%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: rgbAnim 3s linear infinite; }
+    @keyframes rgbAnim { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+
+    #period-number { 
+      font-size: 11px; font-weight: 900; text-align: center; margin-bottom: 5px; 
+      background: linear-gradient(to right, #ff0000, #ff7700, #ffea00, #00ff00, #00ffff, #0000ff, #8b00ff);
+      background-size: 400% 400%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: rgbAnim 3s linear infinite;
+    }
+
+    .prediction-res { font-size: 28px; font-weight: 900; margin: 5px 0 0px; text-align: center; line-height: 1.1; letter-spacing: 2px; }
+    .neon-big { color: #ff0000; text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 40px #ff0000; }
+    .neon-small { color: #00ff00; text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 40px #00ff00; }
+    
+    .neon-waiting { color: #00ffff; text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff; font-size: 11px; font-weight: 900; animation: pulseWait 0.4s infinite alternate; }
+    @keyframes pulseWait { 0% { opacity: 0.3; letter-spacing: 1px; } 100% { opacity: 1; letter-spacing: 3px; } }
+
+    /* 🔢 ডিজিটের ব্যাকগ্রাউন্ড ও কালো অংশ রিমুভ করার সিএসএস */
+    .num-display-container { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 8px 0; }
+    .digit-img { 
+      width: 45px; 
+      height: 45px; 
+      object-fit: cover; 
+      border-radius: 50% !important; 
+      border: none !important; 
+      outline: none !important; 
+      box-shadow: none !important;
+      background: transparent !important;
+      mix-blend-mode: screen;
+    }
+
+    .login-input { width: 100%; padding: 8px 5px; background: rgba(0,0,0,0.7); border: 2px solid #ff44aa; border-radius: 40px; color: #fff; text-align: center; margin-bottom: 12px; outline: none; font-family: 'Orbitron'; font-size: 10px; letter-spacing: 2px; }
+    .start-btn { width: 100%; padding: 8px; border-radius: 40px; border: none; font-weight: bold; color: black; cursor: pointer; background: linear-gradient(to right, #ff44aa, #7700ff); font-family: 'Orbitron'; font-size: 10px; box-shadow: 0 0 20px #ff22aa; }
+    .footer-btns { display: flex; justify-content: space-between; margin-top: 10px; gap: 8px; }
+    .btn-exit { background: #c00030; color: white; padding: 6px 0; border-radius: 30px; font-size: 9px; font-weight: bold; border: none; flex: 1; cursor: pointer; }
+    .btn-hide { background: #00cccc; color: #000; padding: 6px 0; border-radius: 30px; font-size: 9px; font-weight: bold; border: none; flex: 1; cursor: pointer; }
+
+    #status-toast { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); width: 200px; padding: 12px; border-radius: 15px; text-align: center; font-weight: bold; font-size: 12px; z-index: 20000; transition: bottom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); border: 2px solid #fff; }
+    #status-toast.show { bottom: 30px; }
+    .bg-red { background: #ff0000; box-shadow: 0 0 20px #ff0000; }
+    .bg-green { background: #00ff00; color: #000; box-shadow: 0 0 20px #00ff00; }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+
+<iframe id="bg-site" src="https://dkwin12.com/#/register?invitationCode=852831618143"></iframe>
+
+<div id="status-toast">MESSAGE</div>
+
+<div id="fab-container" onclick="showWidget()">
+  <div class="logo-ball-container">
+    <img src="https://i.ibb.co.com/yFLXk9fS/IMG-20260524-185054.jpg" class="logo-ball-img lb1">
+    <img src="https://i.ibb.co.com/FrmCv0H/IMG-20260524-185246.jpg" class="logo-ball-img lb2">
+    <img src="https://i.ibb.co.com/KxV1Dmdv/IMG-20260524-185153.jpg" class="logo-ball-img lb3">
+    <img src="https://i.ibb.co.com/5hW1z5Mt/IMG-20260524-185018.jpg" class="logo-ball-img lb4">
+  </div>
+  <div id="fab-icon"></div>
+</div>
+
+<div id="rgb-parent">
+  <div class="ball-container"><div class="ball c1"></div><div class="ball c2"></div><div class="ball c3"></div><div class="ball c4"></div></div>
+  <div id="app-widget">
+    <!-- 🔊 সাউন্ড বাটন -->
+    <button id="sound-btn" onclick="toggleSound()">🔇 OFF</button>
+
+    <!-- 🎥 ব্যাকগ্রাউন্ড ভিডিও -->
+    <video autoplay loop muted playsinline id="box-bg-video">
+      <source src="https://files.catbox.moe/3al1ka.mp4" type="video/mp4">
+    </video>
+
+    <div class="period-badge" id="displayPeriod">TIME: 30s</div>
+    
+    <div id="loginScreen">
+      <div style="font-size: 7px; color: #ff99cc; text-align: center; margin-bottom: 8px;">⍟ SYSTEM ENCRYPTED ⍟</div>
+      <input type="password" id="pw-in" class="login-input" placeholder="••••••">
+      <button class="start-btn" onclick="_0xAlpha()">UNLOCK VIP</button>
+      <div id="srv-msg" style="font-size: 5px; color: #ffaa00; text-align: center; margin-top: 4px;">SECURE DATA SYNCING...</div>
+    </div>
+
+    <div id="mainDashboard" style="display: none;">
+      <div class="rgb-text">OWNER ROHAN VAI</div>
+      <div id="period-number">LOADING...</div>
+      <div id="predictionBox" class="prediction-res">WAIT</div>
+      <div id="numberDisplay" class="num-display-container"></div>
+    </div>
+
+    <div class="footer-btns">
+      <button class="btn-exit" onclick="location.reload()">EXIT</button>
+      <button class="btn-hide" onclick="hideWidget()">HIDE</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const _customPass = "Rohanvai235";
+  const _tgOwner = "https://t.me/OWNER_ROHAN_VAII";
+  const _0xU1 = "https://gist.githubusercontent.com/alamin5280/";
+  const _0xU2 = "69ac5bcb82f23e535ac964572cb69186/raw/";
+  const _0xU3 = "0b2d347d00eb478c00f51d960a3b00c26c12a2c5/My%2520Project%2520Data";
+  
+  const digitImages = {
+      0: "https://i.ibb.co.com/yFLXk9fS/IMG-20260524-185054.jpg",
+      1: "https://i.ibb.co.com/4RFdCnsz/IMG-20260524-185414.jpg",
+      2: "https://i.ibb.co.com/2YcXgCgV/IMG-20260524-185344.jpg",
+      3: "https://i.ibb.co.com/whtDSnC1/IMG-20260524-185320.jpg",
+      4: "https://i.ibb.co.com/FrmCv0H/IMG-20260524-185246.jpg",
+      5: "https://i.ibb.co.com/nqDY248z/IMG-20260524-185217.jpg",
+      6: "https://i.ibb.co.com/KxV1Dmdv/IMG-20260524-185153.jpg",
+      7: "https://i.ibb.co.com/23NWmf2M/IMG-20260524-185130.jpg",
+      8: "https://i.ibb.co.com/pr2ymrP3/IMG-20260524-185037.jpg",
+      9: "https://i.ibb.co.com/5hW1z5Mt/IMG-20260524-185018.jpg"
+  };
+
+  let _0xD = []; let _0xS = "";
+  async function _0xFetch() {
+    try {
+      const r = await fetch(_0xU1 + _0xU2 + _0xU3 + "?v=" + Date.now());
+      const d = await r.json();
+      const b = CryptoJS.AES.decrypt(d.enc_data, "ArishSecretKey99");
+      const o = JSON.parse(b.toString(CryptoJS.enc.Utf8));
+      _0xD = o.patterns; _0xS = o.password;
+      document.getElementById('srv-msg').innerText = "SERVER CONNECTED";
+      document.getElementById('srv-msg').style.color = "#00ffaa";
+    } catch (e) { setTimeout(_0xFetch, 2000); }
+  }
+
+  function toggleSound() {
+    const vid = document.getElementById('box-bg-video');
+    const btn = document.getElementById('sound-btn');
+    if (vid.muted) {
+      vid.muted = false;
+      btn.innerText = "🔊 ON";
+    } else {
+      vid.muted = true;
+      btn.innerText = "🔇 OFF";
+    }
+  }
+
+  function showToast(msg, type) {
+    const toast = document.getElementById('status-toast');
+    toast.innerText = msg;
+    toast.className = (type === 'err') ? 'bg-red' : 'bg-green';
+    toast.classList.add('show');
+    setTimeout(() => { toast.classList.remove('show'); }, 3000);
+  }
+
+  function _0xAlpha() {
+    const val = document.getElementById('pw-in').value.trim();
+    if(val === _customPass || (_0xS !== "" && val === _0xS)) {
+      showToast("SUCCESSFUL LOGIN", "ok");
+      setTimeout(() => {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('mainDashboard').style.display = 'block';
+        _0xGamma();
+      }, 500);
+    } else { 
+      showToast("INVALID KEY! REDIRECTING OWNER...", "err");
+      setTimeout(() => {
+        window.location.href = _tgOwner;
+      }, 1500);
+    }
+  }
+
+  function _0xGamma() {
+    const box = document.getElementById('predictionBox');
+    const numBox = document.getElementById('numberDisplay');
+    numBox.style.visibility = 'hidden';
+    
+    let stages = ["READING SEED...", "SYNCING AI...", "CALCULATING..."];
+    let idx = 0;
+    
+    let interval = setInterval(() => {
+      box.innerHTML = `<span class="neon-waiting">${stages[idx]}</span>`;
+      idx++;
+      if (idx >= stages.length) {
+        clearInterval(interval);
+        setTimeout(() => {
+          const p = _0xD.length > 0 ? _0xD : ["B", "S"];
+          const res = p[Math.floor(Math.random() * p.length)];
+          let type = (res === "B" || res === "BIG") ? "BIG" : "SMALL";
+          box.innerText = type;
+          box.className = "prediction-res " + (type === "BIG" ? "neon-big" : "neon-small");
+          
+          let n1, n2;
+          if(type === "SMALL") { n1 = Math.floor(Math.random() * 5); n2 = Math.floor(Math.random() * 5); }
+          else { n1 = Math.floor(Math.random() * 5) + 5; n2 = Math.floor(Math.random() * 5) + 5; }
+          
+          numBox.innerHTML = `<img class="digit-img" src="${digitImages[n1]}" /><img class="digit-img" src="${digitImages[n2]}" />`;
+          numBox.style.visibility = 'visible';
+        }, 600);
+      }
+    }, 500);
+  }
+
+  function updatePeriod() {
+    const now = new Date();
+    const seconds = now.getSeconds();
+    const remaining = 30 - (seconds % 30);
+    let year = now.getFullYear();
+    let month = (now.getMonth() + 1).toString().padStart(2, '0');
+    let day = now.getDate().toString().padStart(2, '0');
+    let dateStr = year + month + day; 
+    let totalSecondsToday = (now.getHours() * 3600) + (now.getMinutes() * 60) + seconds;
+    let basePeriod = 51419; 
+    let currentPeriodNumber = basePeriod + Math.floor((totalSecondsToday - 64140) / 30); 
+    document.getElementById('period-number').innerText = dateStr + "1000" + currentPeriodNumber;
+    document.getElementById('displayPeriod').innerText = "TIME: " + (remaining < 10 ? "0" : "") + remaining + "s";
+    if (remaining === 30 && document.getElementById('mainDashboard').style.display === 'block') _0xGamma();
+  }
+
+  setInterval(updatePeriod, 1000);
+
+  function makeDraggable(el) {
+    let isDragging = false, startX, startY, initialLeft, initialTop;
+    const start = (e) => {
+      if (e.target.tagName.toLowerCase() === 'input' || e.target.tagName.toLowerCase() === 'button') return;
+      isDragging = false;
+      const clientX = e.clientX || (e.touches ? e.touches[0].clientX : 0);
+      const clientY = e.clientY || (e.touches ? e.touches[0].clientY : 0);
+      startX = clientX; startY = clientY;
+      initialLeft = el.offsetLeft; initialTop = el.offsetTop;
+      document.addEventListener('mousemove', move);
+      document.addEventListener('touchmove', move, {passive: false});
+      document.addEventListener('mouseup', end);
+      document.addEventListener('touchend', end);
+    };
+    const move = (e) => {
+      const clientX = e.clientX || (e.touches ? e.touches[0].clientX : 0);
+      const clientY = e.clientY || (e.touches ? e.touches[0].clientY : 0);
+      const dx = clientX - startX; const dy = clientY - startY;
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) isDragging = true;
+      if (isDragging) {
+        if(e.cancelable) e.preventDefault();
+        el.style.left = Math.max(0, Math.min(initialLeft + dx, window.innerWidth - el.offsetWidth)) + "px";
+        el.style.top = Math.max(0, Math.min(initialTop + dy, window.innerHeight - el.offsetHeight)) + "px";
+      }
+    };
+    const end = () => {
+      document.removeEventListener('mousemove', move);
+      document.removeEventListener('touchmove', move);
+    };
+    el.addEventListener('mousedown', start); el.addEventListener('touchstart', start, {passive: true});
+  }
+
+  const boxParent = document.getElementById('rgb-parent');
+  const logoContainer = document.getElementById('fab-container');
+  makeDraggable(boxParent); makeDraggable(logoContainer);
+
+  function hideWidget() { boxParent.style.display = 'none'; logoContainer.style.display = 'flex'; }
+  function showWidget() { boxParent.style.display = 'flex'; logoContainer.style.display = 'none'; }
+  
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  _0xFetch();
+</script>
+</body>
+</html>
